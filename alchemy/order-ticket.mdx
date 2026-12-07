@@ -14,6 +14,13 @@ Every trade needs your confirmation in its ticket. Alchemy's trades are ideas fr
 
 Click **Action** on a trade card, **Trade** on a basket row or a route, the lightning button next to a related market, or **Open ticket** in **Review your basket**. Opening a ticket is free and places nothing. You can open one signed out to look; confirming asks you to sign in.
 
+In the Alchemy Ontology, a company's button says what its ticket does. **Long** or **Short** opens a Hyperliquid perp, and Alchemy opens the perp first wherever the company has one. **Buy** opens the company's token on Solana, for a company with no perp. While perp prices load, the button waits instead of opening the token first.
+
+Some tickets have a light blue button next to the close button that opens the other way to hold the same stock:
+
+- **Buy Spot** on a stock perp (or the gold or S&P 500 perp) whose stock also trades as an xStocks token opens that token: no leverage, no funding.
+- **Buy Perps** on an xStocks token whose stock Hyperliquid also lists as a perp opens that perp: long or short, with leverage.
+
 ## What to fund first
 
 Each venue spends from its own balance. The ticket checks the right one for you.
@@ -34,7 +41,7 @@ The ticket changes with the venue. Pick the tab for the trade you are placing.
   <Tab title="Prediction market">
     - Pick **Yes** or **No**; each shows its price in cents.
     - Enter an amount in dollars, or add \$5, \$10, \$25 or \$50 with the chips.
-    - The ticket shows **Price now**, **Shares** and **To win**, and "Pays up to" a cap 3¢ above the price so the order can fill.
+    - The ticket shows **Price now**, **Price impact**, **Shares** and **To win**, and "Pays up to" a cap 3¢ above the price so the order can fill.
     - The order is a fill-or-kill market buy from your Polymarket deposit wallet in pUSD: it fills in full or not at all.
     - Orders from Alchemy start at \$5. Some markets also need a minimum number of shares.
   </Tab>
@@ -42,11 +49,11 @@ The ticket changes with the venue. Pick the tab for the trade you are placing.
     - Pick **Long** or **Short**.
     - Enter the amount. This is your margin; the ticket shows the notional, which is the amount times the leverage.
     - Choose **Cross** or **Isolated** margin and drag the leverage slider, or tap a quick stop such as 2x or 5x. The cap is 20x or the market's own maximum, whichever is lower.
-    - The ticket shows **Size**, **Entry** with a price cap about 1% from the mark, and **Margin**.
+    - The ticket shows **Size**, **Entry** with a price cap about 1% from the mark, **Price impact** and **Notional**.
     - The order is immediate: what can fill within the cap fills, and the rest is cancelled.
   </Tab>
   <Tab title="xStocks on Solana">
-    - The side reads, for example, "Buy TSLAx with USDC". xStocks are buy only here.
+    - The side reads, for example, "Buy TSLAx with USDC". The ticket only buys; to sell, use **Close** on [Positions](/alchemy/positions).
     - The ticket fetches a live quote and shows **Price**, **Price impact**, **You pay** and **You get**.
     - The order is a USDC swap on Solana through Jupiter from your OpenFinance Solana wallet, with up to 1% slippage.
   </Tab>
@@ -55,6 +62,18 @@ The ticket changes with the venue. Pick the tab for the trade you are placing.
 <Frame caption="A Polymarket ticket: side, amount, available pUSD and what you win">
   <img src="/images/screens/alchemy-ticket-polymarket.png" alt="Alchemy order ticket for a Polymarket market with Yes and No prices, an amount, the Available pUSD balance with a Deposit link, Price now, Shares and To win, and the Buy Yes button" />
 </Frame>
+
+## Price impact
+
+Every ticket has a **Price impact** row: about how much of your money the order loses the moment it fills, compared with a fair price.
+
+| Venue | How it is measured |
+| --- | --- |
+| Polymarket | The asks the order would buy through, up to its price cap, against the middle of the live order book |
+| Hyperliquid perps | The price levels the order would fill through, against the middle of the order book, times the leverage |
+| xStocks on Solana | The live quote, against the value Jupiter gives it and against the stock's fair price; the worse of the two |
+
+The figure turns red above 2.5%. Above 5%, the ticket warns you: in place of the yellow note it shows **Price impact too high**, the line "Placing this order would lose about N% of your capital straight away.", and the dollars going in next to about how much value they buy. The main button then reads **Ignore and Trade**. Pressing it sends the order anyway. To avoid the loss, change the amount or come back later.
 
 ## Prices on a saved result
 
@@ -79,7 +98,7 @@ With the venue funded, confirming comes down to three checks.
     Make sure the side matches the trade you meant. The ticket lets you flip it.
   </Step>
   <Step title="Read the yellow note">
-    It says exactly what kind of order will go out and ends "Nothing is sent until you confirm."
+    It says exactly what kind of order will go out and that nothing is sent until you confirm. Above 5% price impact, the warning shows in its place.
   </Step>
   <Step title="Confirm">
     Press the black button, for example **Buy Yes · \$25** or **Long · \$100**. By trading you agree to the Terms of Use.

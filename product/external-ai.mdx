@@ -3,7 +3,7 @@ title: 'External AI'
 description: 'Already use Claude, ChatGPT, Codex or Cursor? Here is how you connect them to OpenFinance so they can read markets and prepare trades on your account.'
 ---
 
-You do it all from one page in the app. It gives you two things to copy, the MCP server URL and your API key, plus step-by-step instructions for each tool.
+You do it all from one page in the app. It has setup steps for each tool, plus the MCP server URL and your API key for tools that need them.
 
 ## How it works
 
@@ -14,7 +14,7 @@ Every request to the server needs to prove who you are, in one of two ways:
 - **OAuth sign-in.** Tools that support it (Claude on web and desktop, ChatGPT) send you to OpenFinance to click **Authorize**. No key to paste.
 - **Your API key.** Tools configured by file or command line send your key in an `x-api-key` header.
 
-There is no keyless access. Please make an account at [openfinance.tech](https://openfinance.tech) to get your keys.
+There is no anonymous access: every request is tied to your account. Please make an account at [openfinance.tech](https://openfinance.tech) to get your keys.
 
 <Note>
 Every trade needs your confirmation, and nothing here is financial advice. A connected tool acts on your real account, so only connect tools you trust.
@@ -26,43 +26,82 @@ Every trade needs your confirmation, and nothing here is financial advice. A con
 
 ## What is on the page
 
-The page has two parts: one that walks you through your tool, and one that holds what you copy.
+The page opens with the heading **Connect AI to OpenFinance** and two tabs: **Connect to Agents**, which opens first, and **API Key Setup**. A **Quick start** card next to them has **Set up** buttons for Claude and ChatGPT that open those tools' steps.
 
-**Connect with AI Platforms.** A row of tools: Claude Code, Claude Web & Desktop, ChatGPT, Codex and Cursor at the time of writing. Click one to see exactly what to copy and where to paste it. Each step has its own copy button, and the last step suggests prompts to try.
+### Connect to Agents
 
-**Connect OpenFinance to your AI.** A card with your two credentials:
+A switch picks **AI Platforms**, **Agents** or **All**. Below it are the tools, one chip each:
+
+- **AI platforms:** Claude Code, Claude Web & Desktop, ChatGPT, Codex and Cursor.
+- **AI agents:** Muse, Grokbot, OpenClaw, Hermes and Manus.
+
+Claude Code and each agent have a **Skills** or **MCP** choice above their steps.
+
+Click a tool to see exactly what to copy and where to paste it. Each tool is tagged **No key needed** (it connects by signing in) or **Needs a key**. Steps that need a key show `<YOUR_KEY>` unless you made a key during this visit, with a **Create a key** button that takes you to API Key Setup. The last step suggests prompts to try.
+
+### API Key Setup
+
+The **Connect OpenFinance to your AI** card holds what you copy:
 
 | Field | What it is |
 | --- | --- |
 | **MCP server URL** | `https://api.openfinance.tech/agent/mcp`, the address every tool connects to |
-| **API key** | Your personal key, starting with `open_`. It is shown masked; the copy button copies the full key |
+| **API key** | Your key, starting with `open_`. It is shown masked |
 
-Your key is created automatically when you first sign in. There is one key per account, and it is the same key the in-app chat uses.
+Next to the card is the **Connected AI tools** box, described below.
 
-## Rotate or revoke your key
+## Your API key
 
-Two buttons next to the key let you replace it or switch it off. Both ask you to confirm first and take effect at once.
+Your account has one API key. Apps you connect by signing in, such as Claude.ai and ChatGPT, don't use it, and neither does chat on openfinance.tech, which uses your sign-in.
 
-| Button | What happens | What keeps working |
+- **The key is shown once.** When you make a key, the card shows it in full with the note "Copy it now: this is the only time it is shown." Until you leave the page, it is also filled into the setup steps. After that the card shows it masked, and there is no way to show it again.
+- **No key yet?** The field reads **No key yet**. Click **Create key**.
+- **Lost the key?** Click **Get a new key**. Anything that used the old key needs the new one.
+
+OpenFinance stores your key only as a hash, which is why it can't be shown again. If you have set up an authenticator app, making a key or getting a new one asks for its code.
+
+## Get a new key, turn it off, or disconnect AI apps
+
+Three buttons under the key change it or your connections. Each asks you to confirm first and takes effect right away.
+
+| Button | What it stops | What keeps working |
 | --- | --- | --- |
-| **Rotate key** | A new key is issued and the old one stops working immediately | Apps you connected by signing in, such as Claude.ai, ChatGPT and Cursor. Scripts, config files (for example Claude Desktop) and apps you built with the old key need the new one |
-| **Revoke** | The key stops working immediately, and every AI app you connected to OpenFinance is disconnected | Chat on openfinance.tech. The key field then reads **Key revoked** |
+| **Get a new key** | The current key stops working, and a new key is shown once. Scripts, agent setups such as a Claude Desktop config, and apps you built with the old key need the new one | Claude.ai, ChatGPT, Cursor and other apps you connected by signing in |
+| **Turn off** | The key stops working, along with anything that uses it, including AI apps connected through the key. The key field then reads **Key revoked** | Chat on openfinance.tech, and AI apps you connected by signing in |
+| **Disconnect AI apps** | Every AI app you connected to OpenFinance (Claude.ai, ChatGPT, Cursor and the rest) loses access and has to connect again | Your API key, which is not changed |
 
-After a revoke, **Create new key** turns a fresh key on. Apps you connected before the revoke need to be connected again.
+After you turn the key off, the first button reads **Create a new key**. The new key is shown once, and AI apps you connected while the old key was on need connecting again.
 
-Use **Rotate key** if you think the key leaked, and **Revoke** if you want every outside connection cut right away. Both work only while you are signed in to the website, so a leaked key cannot rotate itself and lock you out.
+If you think the key leaked, click **Get a new key**. To cut off all outside access quickly, click **Turn off** for the key and **Disconnect AI apps** for apps connected by signing in. Getting a new key works only while you are signed in to the website, so a leaked key cannot replace itself and lock you out. A key can turn itself off through the API; you can then create a new one here.
+
+## Connected AI tools
+
+The **Connected AI tools** box on the API Key Setup tab lists every tool. A tool you have not connected has a **Set up** button that opens its steps. An app you connected by signing in shows as **Connected** with the date its connection ends, and has its own **Disconnect** button. Connections that don't match a tool on the list appear under **Other connected apps**, by where they sign in.
+
+Before you disconnect, the pop-up shows where the app signs in, the name it gave itself, and its dates. Disconnecting one app leaves your other AI apps and your API key as they are. The app will ask you to connect again next time.
+
+Each connection lasts 90 days, or ends sooner if you don't use the app for 30 days. After that, the app asks you to connect again. Tools you set up with your API key, such as Claude Code, don't show as connected: the key works until you turn it off.
+
+OpenFinance stores the tokens of apps connected by signing in only as hashes.
+
+## Approving a new AI app
+
+When an AI app asks to connect by signing in, OpenFinance opens a consent page. It shows the name the app registered with OpenFinance and where the approval is sent. A name written in the link is ignored. If you have set up an authenticator app, approving the connection asks for its code. Approve only a connection you started yourself.
 
 ## Connect a tool
 
 <Steps>
   <Step title="Open External AI">
-    Click **External AI** in the sidebar under Connect.
+    Click **External AI** in the sidebar under Connect. The **Connect to Agents** tab opens.
   </Step>
   <Step title="Pick your tool">
     Click its chip. The steps below change to match.
   </Step>
+  <Step title="Get a key if the tool needs one">
+    Tools tagged **No key needed** sign in instead. For a tool tagged **Needs a key**, open **API Key Setup**, make or get a key, and copy it while it is shown. Until you leave the page, the steps show your key in place of `<YOUR_KEY>`.
+  </Step>
   <Step title="Copy and paste">
-    Follow the numbered steps. Commands and config snippets already contain your key, so you can paste them as they are.
+    Follow the numbered steps.
   </Step>
   <Step title="Test it">
     Ask the tool one of the suggested prompts, for example "Check my OpenFinance Wallet balance".
@@ -71,22 +110,12 @@ Use **Rotate key** if you think the key leaked, and **Revoke** if you want every
 
 For the full written guides, including tools not shown on the page, see [API keys](/getting-started/api-keys), [Quick install](/getting-started/quick-install) and the [MCP overview](/mcp/overview).
 
-## The one-time pUSD notice
-
-The first time you open External AI, a notice titled **Send only pUSD to Polymarket** appears. It is there because a connected agent can fund your Polymarket wallet, and anything other than pUSD sent to it can get stuck.
-
-- It tells you to send only **pUSD on Polygon** to your Polymarket deposit address.
-- **Open**, next to "Check wallet address here", opens the Deposit sheet on its Polymarket tab so you can confirm the address.
-- To close the notice, type `PUSD` in the box and click **I understand**.
-
-You only see it once per account in that browser. If you have not accepted the welcome disclaimer yet, the notice waits until you have.
-
 ## Keep your key safe
 
 - Anyone with your key can trade on your behalf. Treat it like a password.
-- Do not commit it to a repository or paste it into shared chats. The setup snippets on this page contain your full key, so keep them out of screenshots and screen shares.
+- Do not commit it to a repository or paste it into shared chats. Right after you make a key, the setup snippets on this page contain it in full, so keep them out of screenshots and screen shares.
 - Prefer OAuth sign-in where the tool supports it, so the key never leaves OpenFinance.
-- If the key may have leaked, click **Rotate key** straight away.
+- If the key may have leaked, click **Get a new key** straight away.
 - When a tool lets you, store the key in an environment variable instead of a config file.
 
 ## Example prompts
@@ -117,7 +146,7 @@ What are the highest-volume Polymarket events right now?
 
 <AccordionGroup>
   <Accordion title="Where do I create an API key?">
-    You do not need to. The key is created for you at first sign-in and shown on this page. If the field is still loading right after sign-up, give it a moment.
+    On the **API Key Setup** tab of this page. If the key field reads **No key yet**, click **Create key**. The key is shown once, so copy it then.
   </Accordion>
   <Accordion title="My tool is not in the row. Can I still connect it?">
     Usually yes. Any tool that supports MCP over HTTP can use the server URL with either OAuth or the `x-api-key` header. See the [MCP overview](/mcp/overview).

@@ -32,28 +32,42 @@ Across the top, three panels sum up your money.
 Under **Available to trade** you get **Add money** and **Withdraw**, which open the [Wallet](/product/wallet), and **Refresh**. Signed out, the panels show zero and a **Sign in to see balances** link.
 
 <Note>
-Tokenized stocks bought through xStocks count in your Solana wallet, not in **In positions** or **Profit & Loss** here.
+Tokenized stocks bought through xStocks count in your Solana wallet, not in **In positions** or **Profit & Loss** here. They do show in the strategy tables below, as **Onchain** rows.
 </Note>
 
 ## Your strategies
 
 Below the panels, **Your strategies** lists one block per Alchemy question. Each block is labelled **Strategy** with the question as its title and the number of trades.
 
+When the result the question came from is saved in this browser, or is a sample, a line under the title reads, for example, "First run: 11/25/2026 · Status: Gain 12%". It shows how Alchemy's picks have done since that run, weighted by its budget split, with no leverage and before fees. It is a paper record of the picks, not of your trades. See [Reading a result](/alchemy/reading-results).
+
 Each block is a table:
 
 | Column | What it shows |
 | --- | --- |
-| **Position** | Side and name, such as "Long BTC" or "Buy Yes" with a short form of the market question, plus the venue and leverage |
-| **Amount** | The position's current value. For a leveraged perp, a second line shows the stake and leverage, such as "\$100 at 3x"; for a Polymarket bet, what you staked |
+| **Position** | Side and name: **Long** or **Short** with the coin or company, or **Buy Yes** or **Buy No** with a short form of the market question. A stock token you bought reads **Long** |
+| **Product** | **Hype Perps** (Hyperliquid), **Polymarket** or **Onchain** (xStocks tokens on Solana) |
+| **Size** | How much you hold: coins, tokens such as NETx, or shares |
+| **Entry** | The average price you paid. Polymarket prices are in cents |
+| **Mark** | The price now |
+| **Value** | What the position is worth now. For a leveraged perp, a second line shows the stake and leverage, such as "\$100 at 3x"; for a Polymarket bet, what you staked |
 | **PnL** | Profit or loss in dollars and percent |
-| **Liquidation** | The liquidation price for a perp, or "None, fully backed" for a prediction market |
+| **Liquidation** | The liquidation price for a perp, or "None, fully backed" for a prediction market or a stock token |
+
+A cell shows a dash when its number is not known.
 
 Useful details:
 
 - **Click a block's title** to reopen the Alchemy result it came from. If that result is no longer saved in this browser, the question is asked again, which starts a new run and spends AI credits.
 - Click anywhere else on a block's header to fold or unfold it.
-- A row reading "no open position" was recorded here but the venue holds nothing now, for example because you closed it elsewhere.
-- **Non Alchemy Trades**, labelled "Open on your account", lists open positions with no Alchemy record in this browser: trades placed in Chat, on another device, or straight on the venue. They can be closed here too.
+- A row reading "no open position" was recorded here but the venue holds nothing now, for example because you closed it elsewhere. For an Onchain row, your Solana wallet decides: sell the tokens elsewhere and the row empties.
+- **Non Alchemy Trades**, labelled "Open on your account", lists open Hyperliquid and Polymarket positions with no Alchemy record in this browser: trades placed in Chat, on another device, or straight on the venue. They can be closed here too.
+
+### How Onchain rows are valued
+
+An xStocks token stands for one or more shares of its stock. It starts at one share and stands for more after a stock split, for example 4 shares for CRWDx and 8 for SNDKx. So the **Mark** of an Onchain row is the share price times the number of shares one token stands for, and **Value** is that mark times the tokens you hold. **Entry** is what you paid per token.
+
+When Alchemy cannot read how many shares a token stands for, it uses the token's own price, but only from a pool holding at least \$1,000. Otherwise the mark shows a dash rather than a value that could be wrong.
 
 ## Filters: All, Running, Stopped
 
@@ -85,12 +99,21 @@ What Close sends:
 
 - **Hyperliquid perp**: one reduce-only order for the whole position on the other side, capped about 1% from the mark price.
 - **Polymarket**: a fill-or-kill sell of every share, at no less than about 3¢ under the current price. A position worth under \$1 is below Polymarket's minimum and cannot be sold this way.
+- **Onchain (xStocks)**: a swap of the row's tokens back to USDC on Solana through Jupiter. It never sells more than your wallet holds.
+
+### Closing an Onchain row
+
+An Onchain row works a little differently, because the sale is priced first:
+
+1. The first press of **Close** shows **Pricing**, then a note such as "Selling returns about \$98.50 USDC. Press Confirm close to sell." If that is more than 5% under what the stock is worth, the note says by how much.
+2. The second press, on **Confirm close**, sells. If a fresh price is more than 3% below the one you were shown, nothing is sold and the note asks you to press **Close** again for the new price.
+
+Selling needs access to your Solana wallet. If it is not allowed yet, the note asks you to allow it and press **Close** again.
 
 Other cases:
 
 - **Settled** means the market has resolved. Redeem it from Polymarket or the [Wallet](/product/wallet) page; it cannot be sold.
-- **Remove** appears when there is nothing to close. It removes the record from this list only.
-- **xStocks** tokens have no Close here. Sell them elsewhere in OpenFinance, for example by asking Chat to swap them back to USDC.
+- A row with nothing open has no button. There is no Remove button: a trade you placed stays on the list.
 
 <Warning>
 Closing sends a real order and needs your confirmation. Nothing here is financial advice.
@@ -98,7 +121,7 @@ Closing sends a real order and needs your confirmation. Nothing here is financia
 
 ## Your trades panel
 
-The right panel's **Your trades** box lists your latest confirmed trades with venue, amount and status ("sent" or "stopped"), the total **Deployed**, and **View positions**. The small x on a row removes it from the list; it does not close the position.
+The right panel's **Your trades** box lists your latest confirmed trades with venue, amount and status ("sent" or "stopped"), the total **Deployed**, and **View positions**. Clicking a row also opens the positions.
 
 ## Limits
 
