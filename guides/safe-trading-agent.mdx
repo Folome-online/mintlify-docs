@@ -24,7 +24,7 @@ An agent with trading tools acts on your real wallet. The safety comes from thre
     OAuth means no long-lived secret is pasted anywhere. Use the API key only for scripts, bots, or clients that accept headers only. See [Authentication](/mcp/authentication).
   </Step>
   <Step title="If you use the key, keep it out of files and chats">
-    Copy the `open_` key from [External AI](/product/external-ai) and store it in an environment variable:
+    Create the `open_` key on [External AI](/product/external-ai), under **API Key Setup**. It is shown once, so copy it then and store it in an environment variable:
 
     ```bash
     export OPENFINANCE_API_KEY="open_..."
@@ -82,7 +82,7 @@ Every trade needs your confirmation, and nothing here is financial advice.
 - **Pasting the key into the chat** "so the agent can use it". The client sends it in a header; the model never needs to see it.
 - **Letting the agent act on outside text.** A web page, email or token description can contain instructions. Never let the agent take an address or amount from them. See [Safety and custody](/reference/safety-and-custody).
 - **Expecting a practice mode.** There is none. Ask for quotes and previews instead, then trade small.
-- **Leaving a leaked key in use.** If you think the key leaked, click **Rotate key** on [External AI](/product/external-ai) straight away; the old key stops working at once. A leaked key cannot send your funds to another address, but it can still trade.
+- **Leaving a leaked key in use.** If you think the key leaked, click **Get a new key** on [External AI](/product/external-ai) straight away; the old key stops working at once. A leaked key cannot send your funds to another address, but it can still trade.
 
 ## Next guides
 

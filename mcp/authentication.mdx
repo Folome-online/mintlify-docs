@@ -29,7 +29,7 @@ Use OAuth when your client supports it, because no long-lived secret has to be p
     The first time the client uses the server, it opens an OpenFinance page. Sign in. If you are new, signing in creates your account.
   </Step>
   <Step title="Approve the connection">
-    A consent page names the client that is asking. Approve it, then confirm a second time. The second screen reminds you that the client will be able to place orders and move funds from your wallet. Moving funds means between your own wallets: sending to anyone else needs the Wallet page and your authenticator code.
+    A consent page shows the name the client registered with OpenFinance and where the approval is sent. A name written in the link is ignored. Approve it, then confirm a second time. If you have set up an authenticator app, approving asks for its code. The second screen reminds you that the client will be able to place orders and move funds from your wallet. Moving funds means between your own wallets: sending to anyone else needs the Wallet page and your authenticator code.
   </Step>
 </Steps>
 
@@ -41,14 +41,14 @@ For client builders: the server follows the MCP authorization flow. A client dis
 
 ## API key
 
-Your account has one API key. It starts with `open_`.
+Your account has one API key. It starts with `open_`. Apps connected by OAuth sign-in don't use it.
 
 <Steps>
   <Step title="Open External AI">
     Sign in at [openfinance.tech](https://openfinance.tech) and open **External AI** in the sidebar.
   </Step>
-  <Step title="Copy the key">
-    Under **Connect OpenFinance to your AI** you see the MCP server URL and your API key, each with a copy button.
+  <Step title="Get the key">
+    Open the **API Key Setup** tab. Under **Connect OpenFinance to your AI** you see the MCP server URL and your API key. If the key field reads **No key yet**, click **Create key**. The key is shown in full only once, when it is made, so copy it then. If you no longer have it, click **Get a new key**; anything using the old key needs the new one.
   </Step>
   <Step title="Send it as a header">
     Add `x-api-key: open_...` to every request, or to your client's MCP config.
@@ -86,7 +86,7 @@ When a call is not authenticated, the response tells you what went wrong and how
 | Response | Meaning | Fix |
 | --- | --- | --- |
 | `401` with no key and no sign-in | Expected. The server points OAuth clients to the sign-in page | Sign in, or add the `x-api-key` header |
-| `401` with a key | The key is wrong, malformed, rotated or revoked | Copy the current key from External AI and check that it starts with `open_` |
+| `401` with a key | The key is wrong or malformed, was replaced with **Get a new key**, or was turned off | Check that the value starts with `open_` and is the key you were shown last. If you no longer have it, click **Get a new key** on External AI and use the new key |
 | `412` | You are signed in, but account setup is incomplete for this action | Open [openfinance.tech](https://openfinance.tech), finish setup, and follow the instructions in the error |
 
 A `401` applies to every tool, read-only ones included. If a guide elsewhere says market data works without a key, it is out of date.
@@ -108,10 +108,7 @@ A `401` applies to every tool, read-only ones included. If a guide elsewhere say
     Partly. A key acts as your account for trading, but it can't send funds to anyone else's address: the server refuses that, and outside transfers need the Wallet page and your authenticator code. Everything else is controlled by confirmations: the agent is instructed to ask before every write, and your client can ask for tool approval. See [Safety and custody](/reference/safety-and-custody).
   </Accordion>
   <Accordion title="How do I replace or switch off my key?">
-    Sign in at [openfinance.tech](https://openfinance.tech) and open External AI. **Rotate key** issues a new key and stops the old one at once; clients that signed in with OAuth move to the new key and keep working, while anything with the old key pasted into a header needs the new one. **Revoke** stops the key and disconnects every OAuth client. Calls with a rotated or revoked key return `401`. See [External AI](/product/external-ai).
-  </Accordion>
-  <Accordion title="The sign-in page says there is no API key on my account">
-    Open [openfinance.tech](https://openfinance.tech) once while signed in so the key is created, then retry.
+    Sign in at [openfinance.tech](https://openfinance.tech), open External AI and go to **API Key Setup**. **Get a new key** issues a new key and stops the old one at once; clients that signed in with OAuth keep working, while anything with the old key in a header needs the new one. **Turn off** stops the key and anything that uses it; clients that signed in with OAuth keep working. To end those, use **Disconnect** for one app in **Connected AI tools**, or **Disconnect AI apps** for all of them. Calls with a replaced or turned-off key return `401`. See [External AI](/product/external-ai).
   </Accordion>
 </AccordionGroup>
 

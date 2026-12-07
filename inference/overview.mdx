@@ -36,7 +36,7 @@ Authorization: Bearer open_...
 x-api-key: open_...
 ```
 
-Please make an account at [openfinance.tech](https://openfinance.tech) to get your keys. The key is on the **External AI** page in the app; see [Authentication](/mcp/authentication) for where to find it and how to store it.
+Please make an account at [openfinance.tech](https://openfinance.tech) to get your keys. You create the key on the **External AI** page in the app, under **API Key Setup**; it is shown once, when it is made. See [Authentication](/mcp/authentication) for how to get it and how to store it.
 
 <Warning>
 The key that calls a model is the same key that can place trades and move funds between your own wallets. Keep it on your server, in an environment variable. Never build it into a browser app, a mobile app or a public repository.
@@ -46,7 +46,7 @@ The key that calls a model is the same key that can place trades and move funds 
 
 <Steps>
   <Step title="Get your key">
-    Copy the `open_` key from **External AI** and export it:
+    Create the `open_` key on **External AI** (it is shown once, so copy it then) and export it:
 
     ```bash
     export OPENFINANCE_API_KEY="open_..."
@@ -110,7 +110,7 @@ How many credits a request uses depends on the model and on the length of the in
 
 <AccordionGroup>
   <Accordion title="Do I need a different key for inference?">
-    No. The `open_` key from External AI works for both the MCP server and the inference API.
+    No. Your `open_` API key works for both the MCP server and the inference API.
   </Accordion>
   <Accordion title="Which models are available?">
     Call `GET /models` for the live list. It is the source of truth.

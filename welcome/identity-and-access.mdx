@@ -11,7 +11,7 @@ One OpenFinance account sits behind everything you do, in the app and from your 
 | - | - | - | - |
 | **Account** | The email address you sign in with | Owns everything below | [openfinance.tech](https://openfinance.tech), **Sign in** |
 | **Wallet** | An embedded, self-custodial wallet: one EVM address for every EVM chain, plus one Solana address | Holds your funds and signs every trade and transfer you confirm | [Wallet](/product/wallet) |
-| **API key** | A key that starts with `open_`, one per account | Lets an AI agent act on your account through the MCP server and the inference API | [External AI](/product/external-ai) |
+| **API key** | A key that starts with `open_`, one per account. It is shown once, when you create it | Lets an AI agent act on your account through the MCP server and the inference API | [External AI](/product/external-ai), **API Key Setup** |
 | **OAuth sign-in** | A consent screen your AI client opens once | Gives that client the same access as the key, without you pasting the key | Opens on its own when you connect a client such as Claude or ChatGPT |
 
 ## How they fit together
@@ -25,8 +25,8 @@ Here is how the four come together, from your first sign-in to your first connec
   <Step title="Your wallet is created with the account">
     OpenFinance never takes custody of it. Trades and transfers are signed by your own wallet, and you can export its keys at any time.
   </Step>
-  <Step title="Your API key is created with the account">
-    One key per account. The in-app chat uses the same account access, so your agent and the app see the same balances and positions.
+  <Step title="You create your API key when you need one">
+    One key per account, made with **Create key** on the External AI page and shown once. The in-app chat doesn't use the key; it uses your sign-in. Your agent and the app act on the same account, so they see the same balances and positions.
   </Step>
   <Step title="Your agents connect with the key or with OAuth">
     Clients that support OAuth, such as Claude and ChatGPT connectors, open a consent page instead of asking for the key. Coding agents and config files use the key in an `x-api-key` header.
