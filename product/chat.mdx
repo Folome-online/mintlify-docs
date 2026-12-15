@@ -3,7 +3,7 @@ title: 'Chat'
 description: 'Learn how a reply in Chat comes together, what the message box can do for you, and how you confirm a trade before anything is sent out from your wallet.'
 ---
 
-Most work in OpenFinance happens in Chat. You ask in plain language; the agent reads live market data, prepares trades from your wallet and, in Build mode, writes and runs apps, all from the same message box.
+Most work in OpenFinance happens in Chat. You ask in plain language; the agent reads live market data, prepares trades from your wallet, and hands app ideas over to Build, all from the same message box.
 
 ## How it works
 
@@ -15,19 +15,20 @@ Each reply is paid for with [AI credits](/product/models-and-credits), and the m
 The AI agent confirms every order and action with you before it acts, and nothing the chat says is financial advice. AI can be wrong, so read the summary before you reply "confirm". We recommend you always keep this step and use it.
 </Note>
 
-## Chat mode and Build mode
+## Chat, Private and Build
 
-A toggle at the top of the page switches between two modes.
+The switch at the top of Chat is **Chat | Private**, and Build has its own page in the sidebar.
 
-| Mode | Use it to | Model list |
+| Where | Use it to | History |
 | --- | --- | --- |
-| **Chat** | Research markets, check your account, place trades | Reasoning models, plus Free |
-| **Build** | Turn a prompt into a working app with a live preview | Coding models, plus Free |
+| **Chat** | Research markets, check your account, place trades | Saved to your account, encrypted at rest |
+| **Private** | Talk to private and uncensored models with nothing stored on our servers | Kept on this device only, encrypted. See [Private chat](/product/private-chat) |
+| **Build** (sidebar) | Turn a prompt into a working app with a live preview | Saved to your account, reopens on Build |
 
-Every new chat starts in Chat mode. If you type something that reads like a build request, a hint appears above the message box: **Looks like something to build**, with a **Switch to Build** button. If you send it anyway, the app asks **Send this to Build?** and nothing starts until you pick **Go to Build** or **Send in Chat**. See [Build mode](/product/build-mode) for the full flow.
+If you type something in Chat that reads like a build request, a hint appears above the message box: **Looks like something to build**, with a **Switch to Build** button. If you send it anyway, the app asks **Send this to Build?** and nothing starts until you pick **Go to Build** or **Send in Chat**. Going to Build takes your message with you, in the Build message box and not yet sent. See [Build](/product/build-mode) for the full flow.
 
-<Frame caption="The chat home: mode toggle on top, starter tabs under the message box">
-  <img src="/images/screens/chat-home.png" alt="Chat home screen with the Chat and Build toggle, the OpenFinance AI heading, the message box and the Trending, Trading, Build and Alchemy starter tabs" />
+<Frame caption="The chat home: the Chat | Private switch on top, starter tabs under the heading">
+  <img src="/images/screens/chat-home.png" alt="Chat home screen with the Chat and Private switch, the OpenFinance AI heading, the Trending, Trading, Build and Alchemy starter tabs and the message box" />
 </Frame>
 
 ## Starter tabs
@@ -36,7 +37,7 @@ A new chat shows four tabs of ready-made prompts. Every pick starts a fresh chat
 
 - **Trending**: what is moving markets today and what is coming up. One click sends it.
 - **Trading**: questions about specific stocks, crypto and perp funding. One click sends it.
-- **Build**: four apps you can build from a [Mainframe](/mainframe/overview) template: Squiggly, an AI perp dex, Polymarket up/down markets and a SaaS website. A pick does not send on its own. It switches to Build mode and puts the template's brief in the message box as a paste card, and the build starts when you press Enter.
+- **Build**: four apps you can build from a [Mainframe](/mainframe/overview) template: Squiggly, an AI perp dex, Polymarket up/down markets and a SaaS website. A pick does not send on its own. It opens Build and puts the template's brief in the message box as a paste card, and the build starts when you press Enter.
 - **Alchemy**: event questions. Picking one opens [Alchemy](/alchemy/overview) instead of the chat.
 
 ## The message box
@@ -82,6 +83,7 @@ A few other notes can appear above the message box:
 
 - **Not sent. Nothing was charged.** The message never reached the server, even after one automatic retry. Click **Retry** to send it again or **Remove** to drop it.
 - **Still working on the last reply.** You pressed Enter while a reply was running. Wait for it, or press Stop.
+- **Add AI credits to start.** An account with no AI credits sees this card above the message box, with a button to add credits. Free models need at least \$5 of AI credits.
 - **Your balance is low.** Your AI credits are running low. It shows once per chat; see [Models and AI credits](/product/models-and-credits).
 
 Every reply also has a limit on how much it can spend and how many steps it can take. A reply that reaches one stops cleanly and says which limit it hit, with a summary of what it did. Ask a follow-up to carry on.
@@ -120,7 +122,7 @@ Picking a different model in a chat that already has messages asks **Start a new
 
 - Say the venue, the market, the side and the size. "Buy \$25 of Yes on the top Fed decision market on Polymarket" leaves less to guess than "bet on the Fed".
 - Ask for a read first ("show the order book", "what would this cost") and the trade second.
-- Use Chat mode for questions and trades, Build mode for apps. A cheaper model is fine for lookups; pick a stronger one for long research.
+- Use Chat for questions and trades, Build for apps, and Private for anything you would rather not keep. A cheaper model is fine for lookups; pick a stronger one for long research.
 - Your past sessions are under **Recents** in the sidebar. Search them, filter by Chat, Studio or Alchemy, or delete one from its options menu.
 
 ## FAQ
@@ -129,11 +131,11 @@ Picking a different model in a chat that already has messages asks **Start a new
   <Accordion title="Can the agent trade without asking me?">
     No. The AI agent confirms every order and action with you before it acts: it shows a summary and waits for you to reply "confirm".
   </Accordion>
-  <Accordion title="Why did I get a 'Deposit to start chatting' message?">
-    Your account has no AI credits yet. Add credits to continue. Free models also need a funded account before they can be used; see [Models and AI credits](/product/models-and-credits).
+  <Accordion title="Why do I see 'Add AI credits to start'?">
+    Your account has no AI credits yet. Add credits to continue, paying with USDC or USDT from your OpenFinance wallet. The free models also need at least \$5 of AI credits on the account before they can be used; see [Models and AI credits](/product/models-and-credits).
   </Accordion>
   <Accordion title="Does a new chat remember my last model?">
-    No. Every new chat starts in Chat mode on the default model. A model you pick stays for that chat, and a reopened chat keeps the model it ran on.
+    No. Every new chat starts on the default model. A model you pick stays for that chat, and a reopened chat keeps the model it ran on.
   </Accordion>
   <Accordion title="Can I use Chat without signing in?">
     You can look around, but sending a message asks you to sign in first.
@@ -143,8 +145,11 @@ Picking a different model in a chat that already has messages asks **Start a new
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="Build mode" icon="hammer" href="/product/build-mode">
+  <Card title="Build" icon="hammer" href="/product/build-mode">
     Turn a prompt into an app with a live preview.
+  </Card>
+  <Card title="Private chat" icon="lock" href="/product/private-chat">
+    Chats that stay on your device, with private and uncensored models.
   </Card>
   <Card title="Models and AI credits" icon="coins" href="/product/models-and-credits">
     Choose a model and manage what it costs.

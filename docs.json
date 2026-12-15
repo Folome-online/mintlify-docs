@@ -48,7 +48,8 @@
                 "group": "Buy AI credits",
                 "pages": [
                   "funding/buy-ai-credits",
-                  "funding/buy-credits-with-crypto"
+                  "funding/buy-credits-with-crypto",
+                  "funding/data-credits"
                 ]
               }
             ]
@@ -96,7 +97,10 @@
             "icon": "comments",
             "pages": [
               "product/chat",
+              "product/private-chat",
+              "product/uncensored-models",
               "product/build-mode",
+              "product/phone-apps",
               "product/studio",
               "product/models-and-credits"
             ]

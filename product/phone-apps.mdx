@@ -1,0 +1,98 @@
+---
+title: 'Turn a build into a phone app'
+sidebarTitle: 'Phone apps'
+description: 'Ask Build to make your app installable and it gets its own name, home-screen icon and phone layout. No App Store, no review, and every deploy updates it.'
+---
+
+An app you make in [Build](/product/build-mode) can live on your phone's home screen like any other app. Ask for a phone app and the agent turns it into a progressive web app (PWA): it opens full screen with its own name and icon, fits a phone's screen, and updates itself whenever you deploy again. There is no App Store, no review and no developer account.
+
+<Note>
+Installing needs a permanent address, so you need [Vercel connected](/product/connectors) to deploy the app. The temporary preview address cannot be installed.
+</Note>
+
+## Make it a phone app
+
+<Steps>
+  <Step title="Build the app first">
+    Build it as usual in Build, or ask for a phone app from the very first message. The agent builds the app, then makes it installable.
+  </Step>
+  <Step title="Ask for a phone app">
+    In the same build chat, say what you want in plain words:
+
+    ```text
+    Make this a phone app I can install. Call it Funding Watch and use a green icon.
+    ```
+
+    The agent gives the app a name, an icon drawn in code, and the settings phones need to install it, then reworks every screen for a phone (see below).
+  </Step>
+  <Step title="Check the preview">
+    The agent tests that the install settings and icons work before it says the phone version is ready. Look through the preview, ideally at phone width, and ask for changes.
+  </Step>
+  <Step title="Deploy">
+    Installing needs a deploy, and the agent asks before it deploys. Say yes, or click **Deploy**. It then gives you the app's permanent address.
+  </Step>
+  <Step title="Install it on your phone">
+    Open that address on your phone and add it to the home screen:
+
+    - **iPhone:** open it in Safari, tap **Share** (in newer Safari it may be under the **•••** menu), then **Add to Home Screen**, then **Add**.
+    - **Android:** open it in Chrome, tap **⋮**, then **Install app** (or **Add to Home screen**), then **Install**.
+  </Step>
+</Steps>
+
+<Warning>
+Links opened inside X, Telegram or Instagram use their own in-app browser, which cannot install apps. Open the address in Safari or Chrome first.
+</Warning>
+
+## What changes in your app
+
+Making an app installable is more than an icon. The agent goes through every screen at iPhone width and fixes it, while the desktop layout stays as it was.
+
+| Area | What the agent does |
+| --- | --- |
+| **Name and icon** | Your chosen name and a home-screen icon in the right sizes for iPhone and Android, drawn in code |
+| **Full screen** | Opens without the browser's address bar, like a native app |
+| **Notch and home bar** | Content stays clear of the notch, rounded corners and home bar |
+| **Navigation** | A bottom tab bar for apps with two to five sections, and a back button on every inner screen (installed apps have no browser Back) |
+| **Touch** | Buttons and links large enough for a thumb, with nothing that only works on hover |
+| **Typing** | Fields that don't zoom the page when tapped, and the right keyboard for amounts, numbers and search |
+| **Tables and charts** | Wide tables become cards on a phone; charts fit the width and redraw when you rotate |
+| **Live data** | Prices and balances refresh when you come back to the app, show "Updated 12s ago", and say **Offline** or **Could not load** with **Retry** instead of showing an old price as live |
+| **Main action** | On screens with one main action (Buy, Save, Confirm) a full-width button at the bottom. Every confirmation step your app already has is kept |
+
+If you only want the app to look right on a phone, without installing it, ask for that instead ("make it mobile friendly"). The agent fixes the layout and adds no install settings.
+
+## Change it later
+
+- **Rename it or change the icon:** ask, then deploy. On iPhone, remove the app from the home screen and add it again to see the new name or icon.
+- **Updates:** every deploy reaches the installed app. No reinstall needed.
+- **Offline use:** only if you ask. The agent adds it so pages load without a connection, but it never stores prices, balances or market data offline, so you never see a stale price as live.
+
+## What it can't do (yet)
+
+- **Push notifications** are not available for apps built here yet.
+- **The App Store and Google Play** need a native build, store developer accounts and a review, and Apple only allows crypto trading apps from licensed firms. The installable web app is the way to get your app on your phone today.
+
+## If it doesn't install
+
+Tell the agent which phone and browser you used and which address you opened. Most problems are one of these:
+
+| What you see | Likely cause | Fix |
+| --- | --- | --- |
+| Android: no **Install app** in the menu | You opened the preview address or an in-app browser | Open the deployed address in Chrome |
+| iPhone: no **Add to Home Screen** | Not in Safari, or inside an in-app browser | Open the deployed address in Safari |
+| The icon is a screenshot of the page, or blank | The icon settings are missing or failing | Ask the agent to check the icon, deploy again, then remove the app and add it again |
+| It opens with the browser's address bar | It was added before the phone version was deployed | Remove it from the home screen and add it again |
+| The name or icon did not change after an edit | The phone kept the old one | On iPhone, remove the app and add it again |
+| It asks for your key or settings again | On iPhone, the installed app has its own storage, separate from Safari | Expected: enter it once inside the installed app |
+| Prices look old after reopening | The screen does not refresh when the app comes back | Ask the agent to refetch data when the app is reopened |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Build" icon="hammer" href="/product/build-mode">
+    How builds run, preview and deploy.
+  </Card>
+  <Card title="Connectors" icon="plug" href="/product/connectors">
+    Connect GitHub and Vercel to ship.
+  </Card>
+</CardGroup>

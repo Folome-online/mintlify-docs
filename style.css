@@ -59,3 +59,81 @@ img.nav-logo {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* Tables: a white card with a hairline, a quiet tinted header row and
+   roomy, top-aligned cells. The first column names the row, so it reads darker. */
+.mdx-content table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border: 1px solid var(--of-line);
+  border-radius: 12px;
+  background: var(--of-surface);
+  overflow: hidden;
+}
+.mdx-content table th {
+  background: #f8f7f3;
+  color: var(--of-text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 18px;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid var(--of-line);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.mdx-content table td {
+  font-size: 14px;
+  line-height: 21px;
+  padding: 12px 16px !important;
+  vertical-align: top;
+  color: var(--of-text-2);
+}
+.mdx-content table tbody tr + tr td {
+  border-top: 1px solid var(--of-line);
+}
+.mdx-content table td:first-child {
+  color: var(--of-text);
+  font-weight: 500;
+}
+.mdx-content table tbody tr:hover td {
+  background: rgba(31, 30, 29, 0.018);
+}
+.mdx-content table td code {
+  font-size: 12.5px;
+}
+.dark .mdx-content table {
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+}
+.dark .mdx-content table th {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+.dark .mdx-content table td {
+  color: rgba(255, 255, 255, 0.72);
+}
+.dark .mdx-content table td:first-child {
+  color: rgba(255, 255, 255, 0.92);
+}
+.dark .mdx-content table tbody tr + tr td {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+.dark .mdx-content table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+/* Mintlify gives every cell a 150px minimum, which pushes four-column tables
+   past the content width. Let cells share the width; long tables still scroll. */
+.mdx-content table td, .mdx-content table th {
+  min-width: 96px !important;
+}
+.mdx-content table td:first-child, .mdx-content table th:first-child {
+  min-width: 128px !important;
+}
+@media (max-width: 640px) {
+  .mdx-content table th { padding: 9px 10px !important; }
+  .mdx-content table td { padding: 10px !important; font-size: 13.5px; line-height: 20px; }
+  .mdx-content table td, .mdx-content table th { min-width: 84px !important; }
+  .mdx-content table td:first-child, .mdx-content table th:first-child { min-width: 96px !important; }
+}

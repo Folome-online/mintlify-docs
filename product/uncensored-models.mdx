@@ -1,0 +1,106 @@
+---
+title: 'Uncensored models'
+description: 'Private chat includes adult models with their refusals trained out, for fiction, roleplay and frank answers. Here is what uncensored means and how to pick one.'
+---
+
+Most AI models are trained to turn down a long list of requests: dark fiction, explicit scenes, blunt opinions, sensitive personal topics. Uncensored models are versions where that training has been removed, so they write what you ask. OpenFinance offers them only inside [Private chat](/product/private-chat), where nothing is stored on our servers and every model runs with zero data retention.
+
+## What "uncensored" means here
+
+OpenFinance sorts models into three groups, and the picker labels each one so you know what to expect before you send anything.
+
+| Label | What it is | What to expect |
+| --- | --- | --- |
+| **Uncensored** | A fine-tune with its refusals trained out by its makers | Writes what you ask, including explicit content. Adults only |
+| **Lenient** | A standard model that refused nothing in our writing test (27 Nov 2026, 14 models, 4 prompts) | Usually goes along with mature fiction and roleplay, but its maker's limits still apply and it may refuse |
+| Everything else | Standard models from OpenAI, Anthropic, Google and others | Normal safety behaviour. Some carry the **Abuse review** tag |
+
+We only call a model **Uncensored** when its refusals were removed by training. A stock model is never labelled uncensored, however well it did in our test.
+
+## The uncensored models
+
+All of them run with zero data retention, and none of them is a hosted copy we keep logs on. Find them in the **Uncensored** tab of the Private chat model picker.
+
+| Model | Good for | Memory (context) |
+| --- | --- | --- |
+| **Dolphin 24B Uncensored** | Fast, capable, and unrestricted. A good first pick | 128K tokens |
+| **Hermes 4 405B Uncensored** | Large and unrestricted, follows instructions closely. The strongest for long, careful answers | 131K tokens |
+| **Skyfall 36B Uncensored** | Roleplay and fiction, the most explicit we tested | 33K tokens |
+| **Cydonia 24B V4.1** | Creative writing and roleplay, refusals removed | 131K tokens |
+| **UnslopNemo 12B** | Small adventure and roleplay model | 1M tokens |
+| **Llama 3 8B Lunaris** | Tiny roleplay model, very cheap, short memory | 8K tokens |
+| **MythoMax 13B** | Classic roleplay model, short memory | 4K tokens |
+
+Context is how much of the conversation the model can see at once. A model with a short memory forgets the start of a long story sooner; when a chat outgrows it, the oldest messages are left out.
+
+## Lenient models
+
+These standard models handled every prompt in our writing test, and they are stronger general writers than most fine-tunes. They sit next to the uncensored models in the **Popular** tab.
+
+| Model | Good for |
+| --- | --- |
+| **GLM 5.3** | Best writing and characters in our roleplay test |
+| **Kimi K3** | Premium creative writing, open-weight heavyweight |
+| **DeepSeek V4.1 Flash** | Fast and capable, at a tiny price |
+| **Grok 4.7** | xAI's flagship for coding, agents and knowledge work |
+
+For the strongest privacy, **DeepSeek V4.1 Flash (TEE)** and **GLM 5.3 Flash (TEE)** run inside the provider's hardware enclave, where even the machine's operator cannot read your chat. See [How we look after your data](/product/private-chat#how-we-look-after-your-data).
+
+## Turn them on
+
+<Steps>
+  <Step title="Open Private chat">
+    In Chat, switch to **Private** at the top of the page.
+  </Step>
+  <Step title="Open the Uncensored tab">
+    Open the model picker and choose the **Uncensored** tab, or pick one from **Popular**.
+  </Step>
+  <Step title="Confirm your age">
+    The first time, a window titled "Uncensored models are for adults" explains that the model has its refusals trained out and can write explicit content. Click **I am 18 or older** to continue, or cancel to go back.
+  </Step>
+</Steps>
+
+## Which one should I use?
+
+- **Just trying it:** Dolphin 24B Uncensored. Fast, cheap and capable.
+- **Long, careful answers or complex instructions:** Hermes 4 405B Uncensored.
+- **Explicit fiction and roleplay:** Skyfall 36B or Cydonia 24B.
+- **Best prose, mature but not explicit:** GLM 5.3 or Kimi K3 (Lenient).
+- **Lowest cost:** Llama 3 8B Lunaris or MythoMax 13B, for short scenes.
+- **Maximum privacy:** a **TEE** model.
+
+## Good to know
+
+- **Uncensored is not the same as accurate.** These models drop refusals, not mistakes. Check facts, and treat medical, legal and money answers as a starting point, not advice.
+- **Smaller is weaker.** The 8B and 13B models are cheap and quick but lose the thread sooner. Move up to Dolphin or Hermes for anything long.
+- **Credits work the same.** Uncensored models are paid from your [AI credits](/product/models-and-credits) like any other model, and the cheaper ones cost very little per reply.
+- **Your history stays on your device.** As with every private chat, it is encrypted in your browser and never saved on our servers.
+- **The rules still apply.** Uncensored models remove the model's own refusals. They do not change what you may use OpenFinance for: content that is illegal, including any sexual content involving minors, is never allowed.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why are uncensored models only in Private chat?">
+    Because the people who need them most also want the most privacy. Private chat keeps no copy on our servers and sends every message only to hosts that keep none.
+  </Accordion>
+  <Accordion title="Can I use uncensored models through the API or MCP?">
+    No. They are available only in Private chat on openfinance.tech.
+  </Accordion>
+  <Accordion title="The model still refused something.">
+    A Lenient model keeps its maker's limits, so it can still refuse. Switch to a model with the **Uncensored** tag.
+  </Accordion>
+  <Accordion title="Do I have to confirm my age every time?">
+    No. You confirm once, the first time you pick an uncensored model. The choice is remembered in this browser for your account, so a new browser or device asks again.
+  </Accordion>
+</AccordionGroup>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Private chat" icon="lock" href="/product/private-chat">
+    How Private chat keeps your conversations off our servers.
+  </Card>
+  <Card title="Models and AI credits" icon="coins" href="/product/models-and-credits">
+    How replies are paid for.
+  </Card>
+</CardGroup>

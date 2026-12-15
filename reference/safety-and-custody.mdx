@@ -60,6 +60,15 @@ An `open_` API key acts as your account. Anyone who has it can read your balance
 
 See [Authentication](/mcp/authentication).
 
+## How your chats and connections are stored
+
+What you say to the agent, and the accounts you connect, are kept encrypted.
+
+- **Saved chats are encrypted at rest.** Titles, messages and the files of apps you build are sealed with AES-256-GCM, using a key for each chat that is bound to your account, that chat and the field it protects. A copy of the database alone cannot be read.
+- **Connection secrets are encrypted the same way.** Tokens for GitHub, Vercel, MCP connectors and Polymarket are sealed with the same scheme.
+- **API keys are stored only as a hash.** OpenFinance cannot show you your key again, which is why it is shown once and replaced with **Get a new key**.
+- **Private chat is not stored at all.** It runs only on zero-data-retention models and keeps its history encrypted on your own device. See [Private chat](/product/private-chat).
+
 ## Identity checks and venue rules
 
 OpenFinance itself does not run KYC. That does not remove the rules of the venues and providers you use:

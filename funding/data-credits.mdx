@@ -1,0 +1,107 @@
+---
+title: 'Data credits'
+sidebarTitle: 'Token data at cost'
+description: 'Load your OpenFinance wallet once and your agents get fast token search and live prices on 200+ chains at about a tenth of a cent a call, with free calls daily.'
+---
+
+Getting good token data into an agent usually means a data provider account, a monthly plan and another API key to manage. With OpenFinance it is one step: load your OpenFinance wallet with credits, and every token search and price lookup your agent makes is paid from it, at about a tenth of a cent a call. No subscription, no extra key, no minimum, and a free allowance every day.
+
+## Why it is the cheapest way in
+
+| | OpenFinance data credits |
+| --- | --- |
+| **Price** | About \$0.001 a call (0.0105 AI credits), the same for search and prices |
+| **Free every day** | The first 0.5 credits of calls, about 47 lookups, reset at 00:00 UTC |
+| **Empty answers** | Refunded: a lookup that finds nothing costs nothing, up to 50 a day |
+| **Prices in bulk** | One price call covers up to 25 tokens |
+| **Search includes price** | Search results already carry each token's price, so one call is usually enough |
+| **Heavy traders** | Accounts that trade \$1,000,000 or more in the month get 1,000 free calls a day |
+| **Setup** | Nothing new. Your OpenFinance key or connected AI app already works |
+
+Prices and search come from Codex, a fast token-data feed covering 200+ chains, so the same call works for a Solana memecoin, a Base token or a Robinhood Chain stock token.
+
+## What uses data credits
+
+Only token lookups are metered. Trading and the main venues' data stay free.
+
+| Call | Cost |
+| --- | --- |
+| Token search by name, symbol or address | Data credits |
+| Token prices | Data credits |
+| Token details (metadata) | Data credits |
+| Wallet balance lookups made by an agent | Data credits |
+| Placing, changing and cancelling orders | Free |
+| Charts and candles | Free |
+| Hyperliquid market data and account reads | Free |
+| Polymarket markets, odds and positions | Free |
+| The OpenFinance website reading your own wallet | Free |
+
+The same rules apply everywhere: API keys, connected AI apps such as Claude or ChatGPT, and the OpenFinance chat.
+
+## Get started in one step
+
+<Steps>
+  <Step title="Load your wallet with credits">
+    Click **Deposit** in the top bar, then **Load credits** on the credits card, and pay with USDC, USDT or USDG from your OpenFinance wallet. One dollar comes to about 10 credits, which is roughly 950 lookups. See [Buy with crypto](/funding/buy-credits-with-crypto).
+  </Step>
+  <Step title="Use your agent as usual">
+    Ask for prices or search for tokens through Chat, MCP or the API. Each call is paid from your balance; the daily free calls are used first.
+  </Step>
+</Steps>
+
+Data and AI share one balance. Credits you buy pay for model replies and data calls alike, so there is nothing separate to top up.
+
+## See what you spend
+
+Click **Deposit** in the top bar. The credits card in the account panel shows:
+
+- your balance, out of what you have bought,
+- a **Credits left** bar,
+- a **Free data** bar for today's free calls,
+- **AI used** and **Data used**, so you can see where your credits go.
+
+Data is shown in units: 100 units per lookup, so the free allowance reads about 4.7k units a day. The credits popup in Chat also splits **AI used** and **Data used** into separate lines.
+
+## When you run low
+
+OpenFinance tells you, and your agent, before anything stops.
+
+| Situation | In the OpenFinance app | For your own agent (MCP or API) |
+| --- | --- | --- |
+| Free calls almost used | The **Free data** bar fills up | A `FREE_DATA_LOW` notice on the answer. MCP shows it as the first line |
+| Balance low | The low-balance warnings in Chat | A `CREDITS_LOW` notice on the answer |
+| Out of credits | A popup with the time your free calls reset and **Buy credits** | The call is refused with `DATA_CREDITS_EXHAUSTED` (HTTP 402). Your agent should show you the message and not retry |
+
+To check your balance from an agent, use the `get_credits` MCP tool or `GET /agent/chat/credits/balance`. Both are read-only.
+
+<Tip>
+Tell your agent to search once and read the price from the results, and to ask for prices in batches of up to 25 tokens. It keeps most sessions inside the free daily calls.
+</Tip>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do I need a separate data subscription?">
+    No. Your OpenFinance account is the subscription. Load credits once and every agent you connect can use the data.
+  </Accordion>
+  <Accordion title="Are trades or Hyperliquid and Polymarket data charged?">
+    No. Only token search, prices, token details and agent wallet-balance lookups use data credits.
+  </Accordion>
+  <Accordion title="What happens when the free calls run out and I have no credits?">
+    Metered calls are refused with `DATA_CREDITS_EXHAUSTED` until the free calls reset at 00:00 UTC or you add credits. Everything else keeps working, including trading.
+  </Accordion>
+  <Accordion title="Am I charged when a token isn't found?">
+    No. Lookups that come back empty are refunded, up to 50 a day.
+  </Accordion>
+</AccordionGroup>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Buy with crypto" icon="coins" href="/funding/buy-credits-with-crypto">
+    Load credits from your OpenFinance wallet.
+  </Card>
+  <Card title="Connect an agent" icon="plug" href="/welcome/quickstart-agent">
+    Give your own AI agent OpenFinance data and trading.
+  </Card>
+</CardGroup>

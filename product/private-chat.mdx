@@ -1,0 +1,141 @@
+---
+title: 'Private chat'
+description: 'Private chat sends your messages only to AI hosts that keep no copy, stores nothing on our servers and saves history encrypted on your own device. Here is how.'
+---
+
+Some questions you would rather not leave in anyone's database: a money decision, a health worry, a message you are drafting, a story you are writing. Private chat is a separate chat on openfinance.tech built for those. It runs only on models whose hosts keep no copy of what you send, our servers keep nothing of the conversation, and your history lives only in your browser, encrypted.
+
+## Open Private chat
+
+<Steps>
+  <Step title="Go to Chat">
+    Sign in at [openfinance.tech](https://openfinance.tech) and open **Chat** from the sidebar.
+  </Step>
+  <Step title="Switch to Private">
+    Use the **Chat | Private** switch at the top of the page. Hover either side to see the difference: "Chat: saved to your account" and "Private: kept on this device only". Private chat lives at `openfinance.tech/private`.
+  </Step>
+  <Step title="Pick a model and ask">
+    The model picker opens on **Auto**, a fast, private model for everyday tasks. Type your message and press Enter. The line under the message box tells you how the chosen model treats your chat, for example "Saved only on this device, encrypted. This model runs with zero data retention."
+  </Step>
+</Steps>
+
+<Frame caption="Private chat: the Chat | Private switch on top, starter tabs and the privacy line under the message box">
+  <img src="/images/screens/private-chat-home.png" alt="Private chat home with Private selected in the top switch, the heading Private chat, starter tabs Private, Uncensored, Writing and Ideas, and a message box reading Ask anything, privately with the Auto model" />
+</Frame>
+
+Four starter tabs give you ideas to begin with: **Private**, **Uncensored**, **Writing** and **Ideas**. In Private mode the sidebar shows your private chats under **On this device**, with a search box and a **New private chat** button. Your normal chats are not mixed in.
+
+## How we look after your data
+
+Private chat stacks several protections, each covering a different place your words could be kept or seen.
+
+| Protection | What it does | Guards against |
+| --- | --- | --- |
+| **Zero data retention (ZDR)** | Only providers that keep no copy may answer, and data collection is refused. Applies to every private model | The AI company storing or training on your chat |
+| **No server storage** | No chat row and no analytics. Logs hold only your user id and the status | Breaches, legal requests, staff access |
+| **On-device encryption** | Your history is sealed with AES-256-GCM, using a key that never leaves your browser | Someone reading your browser's files |
+| **TEE** | On models tagged **TEE**, the model runs in a sealed hardware enclave at the provider | The operator of the machine answering you |
+| **No tracking** | No session recording, click capture or error reports on the Private page | Your text ending up in analytics |
+| **No remote images** | Replies cannot load pictures from other sites | Silent tracking pings |
+| **HTTPS** | Every hop is encrypted in transit | Snooping on your network |
+
+ZDR is enforced on our server, not just in the picker: a request for a model without a zero-retention host is refused. The on-device key is created as non-extractable, so the page can use it but no script can read it out, and **Delete all** destroys it.
+
+<Note>
+Normal Chat is protected too, just differently. Chats you save to your account are encrypted at rest on our servers with AES-256-GCM, using a key for each chat that is tied to your account, so a copy of the database alone cannot be read. The difference is that a normal chat is stored so you can open it on any device, and a private chat is not stored by us at all.
+</Note>
+
+## What each tag in the picker means
+
+The model picker marks every model so you can see how it treats your chat before you send anything.
+
+| Tag | Meaning |
+| --- | --- |
+| **Private · ZDR** | Zero data retention: the host keeps no copy of your chat. Your chats are never saved on our servers. |
+| **TEE** | Runs inside the provider's hardware enclave: the machine's operator cannot read your chat. |
+| **Abuse review** | A host of this model (OpenAI, Google or Azure) may keep a chat that its safety filters flag, for abuse review, up to 90 days on some hosts. Other chats are not kept. |
+| **Uncensored** | A fine-tune with its refusals trained out, for adults only. See [Uncensored models](/product/uncensored-models). |
+| **Lenient** | A standard model that refused nothing in our writing test. Its maker's limits still apply. |
+
+When the selected model carries **Abuse review**, the line under the message box says so: "This model's host may keep a chat its safety filters flag, for abuse review." Pick a model without the tag if that matters to you.
+
+## What Private chat does not protect
+
+Being clear about the limits matters as much as the protections.
+
+- **It is not end-to-end encrypted.** To be answered, your message passes through our server and our routing provider on its way to the model host. Neither keeps it, but both handle it for a moment. Even on a **TEE** model, the routing provider and our server pass the text on; only the machine that runs the model is sealed.
+- **Your device is the vault.** Anyone who can use your browser while you are signed in can open your private chats. Lock your computer, and use **Delete all** on shared machines.
+- **No backup, no sync.** Private chats exist only in this browser on this device. Clearing the site's data, using a private window or switching browsers starts you with an empty list, and there is no way to get old chats back.
+- **Basic access logs stay.** Like any website, our hosting keeps standard request logs (time, address, status). They do not contain your messages.
+- **Flagged chats on some hosts.** Models tagged **Abuse review** may keep a flagged chat for a limited time, as described above.
+
+## What Private chat can do
+
+Private chat is a plain conversation with a model. To keep it private, it does less than normal Chat.
+
+| | Chat | Private |
+| --- | --- | --- |
+| Where history is kept | Your account, encrypted at rest, on every device | This browser only, encrypted |
+| Who answers | Any model in the picker | Only models with a zero-retention host (about 240) |
+| Market data, wallet and trading tools | Yes | No |
+| Build apps, attach files, web search | Yes | No, text only |
+| Uncensored models | No | Yes, after an 18+ confirmation |
+| Paid with | [AI credits](/product/models-and-credits) | AI credits, the same way |
+
+Private chat works only on openfinance.tech while you are signed in. It is not available through an API key, MCP or the inference API.
+
+## Choosing a model
+
+The picker has two tabs, **Popular** and **Uncensored**, plus a company list. At the bottom, **Browse all private models** opens every text model that can run privately, with featured cards on top. The browser can search and sort, for example by **Longest context**, and a star keeps a model in your Popular tab.
+
+- **Auto** picks a fast, private model for everyday tasks, and is the cheapest place to start.
+- **Premium models ask first.** If a model costs more than \$20 per million output tokens, the first message asks you to confirm, showing its price per million input and output tokens.
+- **Uncensored models ask your age.** The first time you pick one, you confirm you are 18 or older.
+
+## Long chats
+
+The model sees as much of the conversation as fits. When a chat gets very long, the oldest messages are left out and a note says: "This chat is too long to send whole: the model sees only its most recent messages." Start a new private chat for a new topic. A single message that is too long on its own is refused in the box before anything is sent.
+
+## Delete your private chats
+
+Delete one chat from its menu in the sidebar, or use **Delete all**: "Delete every private chat on this device? They cannot be recovered." Delete all removes every private chat and the encryption key itself, so nothing left on the disk can be read again.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can OpenFinance read my private chats?">
+    No. We store nothing of them: no message, no title, no analytics. Your messages pass through our server only to reach the model host, and the saved copies are encrypted on your own device with a key that never leaves it.
+  </Accordion>
+  <Accordion title="Does the AI company train on my private chats?">
+    No. Every request goes only to providers on our zero-data-retention list, with data collection refused. Hosts tagged **Abuse review** may keep a chat their safety filters flag, for review only.
+  </Accordion>
+  <Accordion title="What is the difference between ZDR and TEE?">
+    ZDR is a promise from the host: it processes your chat and keeps no copy. TEE is hardware: the model runs in a sealed enclave, so even the machine's operator cannot look inside while it works. A TEE model gives you both.
+  </Accordion>
+  <Accordion title="Why can't I trade from Private chat?">
+    Trading needs your wallet, market data and a record of what you confirmed. Private chat keeps no record and has no tools, so research and trading stay in normal Chat.
+  </Accordion>
+  <Accordion title="I cleared my browser and my private chats are gone. Can you restore them?">
+    No. They were only ever on your device, encrypted with a key that was deleted with them. That is the point of Private chat, and also its cost.
+  </Accordion>
+  <Accordion title="The page says Private chat isn't available.">
+    The service may be paused for a moment. Normal Chat still works, and Private chat comes back without you doing anything.
+  </Accordion>
+</AccordionGroup>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Uncensored models" icon="unlock" href="/product/uncensored-models">
+    The adult models in Private chat and how they differ.
+  </Card>
+  <Card title="Chat" icon="comments" href="/product/chat">
+    Research and trading, saved to your account.
+  </Card>
+  <Card title="Models and AI credits" icon="coins" href="/product/models-and-credits">
+    How replies are paid for.
+  </Card>
+  <Card title="Safety and custody" icon="shield-halved" href="/reference/safety-and-custody">
+    Who holds your money and keys.
+  </Card>
+</CardGroup>

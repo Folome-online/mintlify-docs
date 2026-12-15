@@ -1,25 +1,25 @@
 ---
-title: 'Build mode'
+title: 'Build'
 description: 'Describe an app in a few sentences and watch it get built. Here is how a build runs, where you see and change the result, and how to put the app online.'
 ---
 
-Build mode is the second mode of [Chat](/product/chat). Instead of answering in text, the agent answers with a working app you can click around in, then keeps changing it as you ask for more.
+Build is its own page in the sidebar, next to [Chat](/product/chat), at `openfinance.tech/build`. Instead of answering in text, the agent answers with a working app you can click around in, then keeps changing it as you ask for more.
 
-<Frame caption="Build selected in the top bar of the chat">
-  <img src="/images/screens/chat-build-mode.png" alt="Chat page with the Build toggle selected and the message box reading Describe what you want to build or fix" />
+<Frame caption="The Build page, with its starters and a coding model already picked">
+  <img src="/images/screens/build-home.png" alt="The Build page with Build selected in the sidebar, four Build me starters and a message box reading Describe what you want to build or fix, with Claude Sonnet 5.5 picked" />
 </Frame>
 
 ## How it works
 
-In Build mode the model works with a private sandbox instead of only writing text. It creates files, installs packages, builds the app and gives you a preview you can click around in. The code is yours: push it to a GitHub repo, deploy it to Vercel for a permanent address, or copy it out of the Code view.
+In Build the model works with a private sandbox instead of only writing text. It creates files, installs packages, builds the app and gives you a preview you can click around in. The code is yours: push it to a GitHub repo, deploy it to Vercel for a permanent address, or copy it out of the Code view.
 
 People use it for things like a Telegram bot that tracks posts, a live crypto dashboard with charts and alerts, a trading journal with a profit and loss calendar, a landing page for a token.
 
 ## Start a build
 
 <Steps>
-  <Step title="Switch to Build">
-    Click **Build** in the toggle at the top of Chat. You can also type a build request in Chat mode and click **Switch to Build** on the hint, or pick an app from the **Build** starter tab.
+  <Step title="Open Build">
+    Click **Build** in the sidebar, or **New build** at the top of it. You can also start from Chat: type a build request and click **Switch to Build** on the hint, or pick an app from Chat's **Build** starter tab. Either way you land on Build with your message already in the box; nothing is sent until you press Enter.
   </Step>
   <Step title="Describe the app">
     Say what it does, what data it shows, and how it should look. The message box reads "Describe what you want to build or fix…". If you picked a starter or a [Mainframe](/mainframe/overview) template, its brief is already in the box as a paste card. Builds spend AI credits, so nothing starts until you press Enter.
@@ -40,6 +40,10 @@ People use it for things like a Telegram bot that tracks posts, a live crypto da
 A big build can take several minutes, and you do not have to watch it. You can leave the page and come back; the build keeps going on the server and the result shows in the chat when it is done. Tick **Notify me when it's done** to get a browser notification, as long as the tab stays open.
 
 If the connection drops mid-build, the chat checks with the server before offering **Retry** or **Continue**. While the build is still running it shows "Still building on the server", keeps the steps already on screen and holds new messages, so you never start a second, double-billed build on top of the first. After about 20 minutes **Stop waiting** unlocks the chat.
+
+## Saved builds
+
+Your builds appear under **Recents** in the sidebar and reopen straight on the Build page, with the preview, code and Build panel. Old links to a build under `/chat/` move to Build by themselves. [Mainframe](/mainframe/overview) templates and **Start Building** on the homepage also open Build.
 
 ## The preview panel
 
@@ -78,6 +82,8 @@ Deploy this app to Vercel.
 ```
 
 A deploy gives the app a permanent address on your own Vercel account. The preview alone is temporary.
+
+Want it on your phone? Ask the agent to make it a phone app; see [Turn a build into a phone app](/product/phone-apps).
 
 ### When a deploy fails
 
@@ -127,9 +133,9 @@ Build a one-page dashboard that shows Hyperliquid funding rates for the top 20 p
     Yes. Switch the preview panel to **Code** to browse the files, and use the copy button for the open file.
   </Accordion>
   <Accordion title="Which model builds my app?">
-    Build mode starts on Claude Sonnet 5.5, a strong coding model. You can pick another coding model in the message box before you send. Some models that write code well in Chat are left out of Build because they do not use the build tools reliably.
+    Build starts on Claude Sonnet 5.5, a strong coding model. You can pick another coding model in the message box before you send. Some models that write code well in Chat are left out of Build because they do not use the build tools reliably.
   </Accordion>
-  <Accordion title="I started a build in Chat mode. Where is my app?">
+  <Accordion title="I started a build in Chat. Where is my app?">
     The reply shows an **Open in Build** card. Click it to see the code, the preview and the Build panel.
   </Accordion>
   <Accordion title="Is there a faster way to start?">
@@ -146,8 +152,11 @@ Build a one-page dashboard that shows Hyperliquid funding rates for the top 20 p
   <Card title="Connectors" icon="plug" href="/product/connectors">
     Connect GitHub and Vercel before you ship.
   </Card>
+  <Card title="Phone apps" icon="mobile" href="/product/phone-apps">
+    Install what you built on your phone's home screen.
+  </Card>
   <Card title="Chat" icon="comments" href="/product/chat">
-    The other mode: research and trading.
+    Research and trading.
   </Card>
   <Card title="Inference" icon="microchip" href="/inference/overview">
     Give the apps you build access to AI models.
