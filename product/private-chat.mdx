@@ -15,15 +15,15 @@ Some questions you would rather not leave in anyone's database: a money decision
     Use the **Chat | Private** switch at the top of the page. Hover either side to see the difference: "Chat: saved to your account" and "Private: kept on this device only". Private chat lives at `openfinance.tech/private`.
   </Step>
   <Step title="Pick a model and ask">
-    The model picker opens on **Auto**, a fast, private model for everyday tasks. Type your message and press Enter. The line under the message box tells you how the chosen model treats your chat, for example "Saved only on this device, encrypted. This model runs with zero data retention."
+    The model picker opens on DeepSeek's newest model, which is fast and private. Pick another any time. Type your message and press Enter. Press the **Private** button beside the message box to see how the chosen model treats your chat, for example "Zero data retention: the model's host keeps no copy of your chat."
   </Step>
 </Steps>
 
-<Frame caption="Private chat: the Chat | Private switch on top, starter tabs and the privacy line under the message box">
-  <img src="/images/screens/private-chat-home.png" alt="Private chat home with Private selected in the top switch, the heading Private chat, starter tabs Private, Uncensored, Writing and Ideas, and a message box reading Ask anything, privately with the Auto model" />
+<Frame caption="Private chat: the Chat | Private switch on top, starter tabs, and the attach, Private and Tools buttons beside the message box">
+  <img src="/images/screens/private-chat-home.png" alt="Private chat home with Private selected in the top switch, the heading Private chat, starter tabs Uncensored, Private, Content and Ideas, and a message box reading Ask anything, privately with an attach button, a black Private button, a Tools button and the model picker" />
 </Frame>
 
-Four starter tabs give you ideas to begin with: **Private**, **Uncensored**, **Writing** and **Ideas**. In Private mode the sidebar shows your private chats under **On this device**, with a search box and a **New private chat** button. Your normal chats are not mixed in.
+Four starter tabs give you ideas to begin with: **Uncensored**, **Private**, **Content** and **Ideas**. In Private mode the sidebar shows your private chats under **On this device**, with a search box and a **New private chat** button. Your normal chats are not mixed in.
 
 ## How we look after your data
 
@@ -32,7 +32,7 @@ Private chat stacks several protections, each covering a different place your wo
 | Protection | What it does | Guards against |
 | --- | --- | --- |
 | **Zero data retention (ZDR)** | Only providers that keep no copy may answer, and data collection is refused. Applies to every private model | The AI company storing or training on your chat |
-| **No server storage** | No chat row and no analytics. Logs hold only your user id and the status | Breaches, legal requests, staff access |
+| **No server storage** | No chat row and no analytics. Logs hold only your user id, the request status, and which lookup or search ran, what it cost and when, never what was asked | Breaches, legal requests, staff access |
 | **On-device encryption** | Your history is sealed with AES-256-GCM, using a key that never leaves your browser | Someone reading your browser's files |
 | **TEE** | On models tagged **TEE**, the model runs in a sealed hardware enclave at the provider | The operator of the machine answering you |
 | **No tracking** | No session recording, click capture or error reports on the Private page | Your text ending up in analytics |
@@ -57,7 +57,7 @@ The model picker marks every model so you can see how it treats your chat before
 | **Uncensored** | A fine-tune with its refusals trained out, for adults only. See [Uncensored models](/product/uncensored-models). |
 | **Lenient** | A standard model that refused nothing in our writing test. Its maker's limits still apply. |
 
-When the selected model carries **Abuse review**, the line under the message box says so: "This model's host may keep a chat its safety filters flag, for abuse review." Pick a model without the tag if that matters to you.
+When the selected model carries **Abuse review**, the **Private** panel beside the message box says so: its host keeps no copy, except a chat its safety filters flag, which it may keep for abuse review. Pick a model without the tag if that matters to you.
 
 ## What Private chat does not protect
 
@@ -67,22 +67,42 @@ Being clear about the limits matters as much as the protections.
 - **Your device is the vault.** Anyone who can use your browser while you are signed in can open your private chats. Lock your computer, and use **Delete all** on shared machines.
 - **No backup, no sync.** Private chats exist only in this browser on this device. Clearing the site's data, using a private window or switching browsers starts you with an empty list, and there is no way to get old chats back.
 - **Basic access logs stay.** Like any website, our hosting keeps standard request logs (time, address, status). They do not contain your messages.
+- **Web search is not private.** It is off until you turn it on in **Tools**, and turning it on warns you first. With it on, the model writes its own searches, which can include parts of your chat. Those searches and the pages it reads go through our server and Exa, the search provider, which may keep them. The sites see Exa, not you.
+- **Token lookups reach a data provider.** A token search or price check sends the data provider only addresses and at most three words, never whole messages.
 - **Flagged chats on some hosts.** Models tagged **Abuse review** may keep a flagged chat for a limited time, as described above.
 
 ## What Private chat can do
 
-Private chat is a plain conversation with a model. To keep it private, it does less than normal Chat.
+Private chat is a conversation with a model, with a few read-only tools. To keep it private, it does less than normal Chat.
 
 | | Chat | Private |
 | --- | --- | --- |
 | Where history is kept | Your account, encrypted at rest, on every device | This browser only, encrypted |
 | Who answers | Any model in the picker | Only models with a zero-retention host (about 240) |
-| Market data, wallet and trading tools | Yes | No |
-| Build apps, attach files, web search | Yes | No, text only |
+| Trading and wallet | Yes | No |
+| Token lookups | Full market data and research tools | Token search, USD prices and token details, read-only, on models that can use tools |
+| Build apps | Yes | No |
+| Attach files | Yes | Text files and PDFs, read in your browser. No images yet |
+| Web search | Yes | Only in a chat where you turn it on in **Tools**. Not private |
 | Uncensored models | No | Yes, after an 18+ confirmation |
 | Paid with | [AI credits](/product/models-and-credits) | AI credits, the same way |
 
 Private chat works only on openfinance.tech while you are signed in. It is not available through an API key, MCP or the inference API.
+
+## Attach files
+
+Add text files and PDFs with the attach button beside the message box, by dragging them in, or by pasting. You can add up to 5 files a message, 8 MB each.
+
+- **Files are not uploaded.** They are read in your browser. Only the text goes on, inside your message, to the model, under the same rules as the words you type. It is saved with the chat on your device.
+- **Long files are cut.** A file too long for the chosen model is cut to fit, and its card says so.
+- **Some files are not read.** Images, Word, Excel and PowerPoint files, zip files, scanned PDFs and password-locked PDFs show as a **Not added** card with the reason, and are not sent.
+
+## Web search and page reading
+
+Beside the message box, the **Tools** button holds two switches, **Web search** and **Web fetch**, with **All on** and **All off**. Web fetch reads a page the model finds, or a link you give. The two turn on and off together, and they are offered on models that can use tools.
+
+- **Off until you turn them on.** The setting is per chat, and turning it on warns you first that web searches are not private.
+- **Files and the web do not mix.** A chat that has a file cannot use the web tools. Adding a file to a chat with the web tools on turns them off, and asks first.
 
 ## Choosing a model
 
@@ -104,7 +124,7 @@ Delete one chat from its menu in the sidebar, or use **Delete all**: "Delete eve
 
 <AccordionGroup>
   <Accordion title="Can OpenFinance read my private chats?">
-    No. We store nothing of them: no message, no title, no analytics. Your messages pass through our server only to reach the model host, and the saved copies are encrypted on your own device with a key that never leaves it.
+    No. We store nothing of them: no message, no title, no analytics. Your messages pass through our server only to reach the model host (and, in a chat where you turn on Web search, the search provider), and the saved copies are encrypted on your own device with a key that never leaves it.
   </Accordion>
   <Accordion title="Does the AI company train on my private chats?">
     No. Every request goes only to providers on our zero-data-retention list, with data collection refused. Hosts tagged **Abuse review** may keep a chat their safety filters flag, for review only.
@@ -112,8 +132,14 @@ Delete one chat from its menu in the sidebar, or use **Delete all**: "Delete eve
   <Accordion title="What is the difference between ZDR and TEE?">
     ZDR is a promise from the host: it processes your chat and keeps no copy. TEE is hardware: the model runs in a sealed enclave, so even the machine's operator cannot look inside while it works. A TEE model gives you both.
   </Accordion>
+  <Accordion title="Are my files uploaded?">
+    No. A file is read in your browser, and only its text goes on, inside your message, to the model. It follows the same rules as the words you type and is saved with the chat on your device. A long file is cut to fit the model.
+  </Accordion>
+  <Accordion title="Can Private chat search the web?">
+    Yes, in a chat where you turn on **Web search** in **Tools**, on models that can use tools. It is off until you do, and you get a warning first: the searches go through our server and Exa, the search provider, which may keep them, and they are not private. A chat with files cannot use the web tools.
+  </Accordion>
   <Accordion title="Why can't I trade from Private chat?">
-    Trading needs your wallet, market data and a record of what you confirmed. Private chat keeps no record and has no tools, so research and trading stay in normal Chat.
+    Trading needs your wallet and a record of what you confirmed. Private chat keeps no record and has no wallet, so trading stays in normal Chat. On models that can use tools, Private chat can still look up tokens: search, USD prices and details, read-only.
   </Accordion>
   <Accordion title="I cleared my browser and my private chats are gone. Can you restore them?">
     No. They were only ever on your device, encrypted with a key that was deleted with them. That is the point of Private chat, and also its cost.
