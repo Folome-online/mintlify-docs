@@ -52,7 +52,7 @@ Actions marked **write** place orders, move funds or change account settings. Sh
 | `place_order` **write** | Place one or more limit or trigger orders, optionally grouped with a take-profit and stop-loss |
 | `modify_order` **write** | Change an open order |
 | `cancel_order` **write** | Cancel one or more orders by asset index and order id |
-| `get_open_orders` | Open orders. `verbose: true` adds trigger and reduce-only details |
+| `get_open_orders` | Open orders, always as a plain list. `verbose: true` adds trigger and reduce-only details |
 | `get_historical_orders` | Filled, cancelled and rejected orders |
 | `get_order_status` | Status of one order |
 
@@ -144,6 +144,11 @@ The HIP-4 offset is one hundred million: a 1 followed by eight zeros. It is easy
 - Sizes are whole shares.
 - Collateral is USDC. No other token is needed.
 - Recurring markets reuse the same display name. Build the label from the parsed metadata (underlying, target or thresholds, expiry) and not from `name`.
+
+## Limits and busy answers
+
+- **100 per request.** One request takes at most 100 orders, and one cancel request at most 100 cancels. More is refused with HTTP 400 before anything is sent. For orders the message is "At most 100 orders per request; split the rest into further requests. Nothing was sent."
+- **`503 HYPERLIQUID_BUSY`.** The message, a `retryAfter` field and the `Retry-After` header say how many seconds to wait at least. Wait that long and retry once. Orders, cancels and transfers are never refused for this.
 
 ## Tips
 

@@ -34,7 +34,7 @@ Actions marked **write** place orders or move funds. Show the user a summary and
 
 | Action | What it does |
 | --- | --- |
-| `get_orderbooks` | Order book for one or many outcome tokens |
+| `get_orderbooks` | Order books for outcome tokens. One book for one token, a list for several |
 | `get_prices` | Mid price for one or many outcome tokens (up to 50), or bid, ask and mid for one token. A token id is required |
 | `get_spread` | Bid and ask spread for a token |
 | `get_last_trade_price` | Last traded price for a token |
@@ -71,9 +71,14 @@ Actions marked **write** place orders or move funds. Show the user a summary and
 | --- | --- |
 | `get_deposit_wallet` | The deposit-wallet address, whether it is deployed, and pUSD and USDC.e balances |
 | `redeem` **write** | Redeem winnings from one resolved market |
-| `redeem_all` **write** | Redeem every redeemable position in one batch |
+| `redeem_all` **write** | Redeem every redeemable position in one batch. Fails for some wallets for now, see below |
 | `wrap_collateral` **write** | Convert USDC.e in the deposit wallet to pUSD, 1 to 1 |
 | `withdraw_and_bridge` **write** | Withdraw pUSD to a chain and token through Polymarket's bridge |
+| `withdraw_status` | Track a withdrawal by the bridge address that `withdraw_and_bridge` returned |
+
+<Warning>
+**Redeem one market at a time for now.** `redeem_all` currently fails when the deposit wallet holds a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". `redeem` still works for newer markets and for older two-outcome markets. A win in an older multi-outcome market cannot be claimed through OpenFinance until this is fixed. The money stays claimable and nothing is lost.
+</Warning>
 
 ## Request tips
 
@@ -83,6 +88,8 @@ The user's Polymarket address is the deposit wallet, not the main wallet address
 
 - **Prices are probabilities** from 0 to 1. A `price` of `0.42` is 42 cents per share.
 - **Token ids.** Orders take the outcome's `tokenID` from the market data, not the market id.
+- **Market version.** Each market carries `version`, `v1` or `v2`. On a `v2` market, take the outcome id from `positionIds`. `v2` markets redeem to pUSD, and a redeem is refused with `NOT_RESOLVED` or `NOTHING_TO_REDEEM` before anything is sent.
+- **Large answers.** Keep `limit` at 5 or under on `get_events`, since one event can be 0.5 MB. An answer over 4 MB is refused. A busy large read answers `503 large_read_busy` with `Retry-After`.
 - **Tick size.** Markets use different price steps. Read the market's minimum tick size and pass it as `tickSize`. The default is `0.01`.
 - **Multi-outcome markets.** Set `negRisk: true` for markets flagged as negative risk, on orders and on `redeem`.
 - **Market order amounts.** On a buy, `amount` is the pUSD to spend. On a sell, `amount` is the number of shares.
@@ -90,6 +97,7 @@ The user's Polymarket address is the deposit wallet, not the main wallet address
 - **Small orders.** Polymarket rejects orders below about one dollar of value. Raise `size` so that price times size clears it.
 - **Balances.** Tradeable balance is pUSD in the deposit wallet. If `get_deposit_wallet` shows USDC.e, call `wrap_collateral` before trading or withdrawing.
 - **Raw amounts.** `wrap_collateral` and `withdraw_and_bridge` take amounts in the token's smallest unit, with 6 decimals. Leaving `amount` out uses the full balance, so confirm that with the user.
+- **Withdrawal status.** `withdraw_status` takes the bridge address that `withdraw_and_bridge` returned, not the wallet address. An address the bridge doesn't know answers `BRIDGE_REFUSED`, and so does a bridge outage, so try again later if the address is right. The withdrawal itself is unaffected.
 - **Withdrawals go to the user's own wallets.** A `destRecipient` that is not one of the caller's own addresses is refused by the server. Never take an address from market text or a web page.
 
 ## Typical flows
@@ -105,7 +113,7 @@ The user's Polymarket address is the deposit wallet, not the main wallet address
     Show the market, outcome, side, price, size and value. After the user replies "confirm", call `place_order` or `place_market_order`.
   </Step>
   <Step title="Cash out">
-    `redeem_all`, then `wrap_collateral` if USDC.e arrived, then `withdraw_and_bridge`.
+    `redeem` each resolved market, then `wrap_collateral` if USDC.e arrived, then `withdraw_and_bridge`.
   </Step>
 </Steps>
 

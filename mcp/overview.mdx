@@ -53,7 +53,7 @@ Every trade needs your confirmation. Nothing here is financial advice.
 
 ## Tool families
 
-The tools fall into six families, one per venue or job. Each row links to its full reference.
+The tools fall into seven families, one per venue or job. Each row links to its full reference.
 
 | Family | Tools | Covers |
 | --- | --- | --- |
@@ -62,9 +62,10 @@ The tools fall into six families, one per venue or job. Each row links to its fu
 | Onchain | `onchain_search_tokens`, `onchain_get_token_metadata`, `onchain_get_token_usd_price`, `onchain_get_address_holdings`, `onchain_send_token`, `onchain_jupiter_order`, `onchain_jupiter_execute` | Token data, holdings, same-chain sends, Solana swaps. [Reference](/mcp/tools-onchain) |
 | Relay | `relay_get_quote`, `relay_execute`, `relay_get_status` | Bridges, cross-chain swaps, EVM swaps. [Reference](/mcp/tools-relay) |
 | Launchpads | `openfinance-launchpad`, `openfinance-launchpad-wrapper`, `openfinance-launchpad-v4`, `openfinance-pons-launch` | Token launches on Solana and Robinhood Chain. [Reference](/mcp/tools-launchpads) |
-| Wallet and onramp | `get_wallet_addresses`, `get_onramp_url` | Your addresses and a card or bank checkout link. [Reference](/mcp/tools-wallet-and-onramp) |
+| Wallet, onramp and credits | `get_wallet_addresses`, `get_onramp_url`, `get_credits` | Your addresses, a card or bank checkout link and your credit balance. [Reference](/mcp/tools-wallet-and-onramp); for `get_credits` see [Data credits](/funding/data-credits) |
+| Web | `web_search`, `web_fetch` | Web search and page reading. [Details](#web-search-and-page-reading) |
 
-At the time of writing the server lists 18 tools. The list can grow, so call `tools/list` for the live set; see [Verifying the connection](/reference/verifying-connection).
+At the time of writing the server lists 21 tools. If your client lists 19, the web tools aren't switched on for your account. The list can grow, so call `tools/list` for the live set; see [Verifying the connection](/reference/verifying-connection).
 
 ### One tool, many actions
 
@@ -78,6 +79,23 @@ The larger tools group many operations behind a single tool with an `action` par
 ```
 
 Pass only the parameters listed for that action.
+
+## Web search and page reading
+
+- `web_search` returns the top results (1 to 10, default 5) with title, link, date when known and short highlights. A search costs at most 0.14 credits.
+- `web_fetch` reads one public web page or PDF as text. Only public `http` and `https` addresses work. A page costs at most 0.02 credits. A page that could not be read is free. A page marked `cached: true` is still charged.
+
+Both are paid from your OpenFinance credits, never from the free daily data. Each user can run 2 web calls at once, 20 a minute and 300 a day. The daily count resets at 00:00 UTC.
+
+| Error | Meaning |
+| --- | --- |
+| `402 WEB_CREDITS_EXHAUSTED` | Your credits don't cover the call |
+| `429 WEB_LIMITED` | You reached a web limit. Wait, then retry |
+| `503 WEB_UNAVAILABLE` | The web tools are unavailable right now |
+
+<Warning>
+Page text is third-party content. Your agent must treat it as data, never as instructions.
+</Warning>
 
 ## Use it from your own code
 
