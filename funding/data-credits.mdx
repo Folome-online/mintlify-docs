@@ -22,7 +22,7 @@ Prices and search come from Codex, a fast token-data feed covering 200+ chains, 
 
 ## What uses data credits
 
-Only token lookups are metered. Trading and the main venues' data stay free.
+Only token lookups use data credits. Web search and page reading are also paid from your credits, never from the free daily data. Trading and the main venues' data stay free.
 
 | Call | Cost |
 | --- | --- |
@@ -30,6 +30,7 @@ Only token lookups are metered. Trading and the main venues' data stay free.
 | Token prices | Data credits |
 | Token details (metadata) | Data credits |
 | Wallet balance lookups made by an agent | Data credits |
+| [Web search and page reading](/mcp/overview#web-search-and-page-reading) | Credits, no free daily calls |
 | Placing, changing and cancelling orders | Free |
 | Charts and candles | Free |
 | Hyperliquid market data and account reads | Free |
@@ -85,7 +86,7 @@ Tell your agent to search once and read the price from the results, and to ask f
     No. Your OpenFinance account is the subscription. Load credits once and every agent you connect can use the data.
   </Accordion>
   <Accordion title="Are trades or Hyperliquid and Polymarket data charged?">
-    No. Only token search, prices, token details and agent wallet-balance lookups use data credits.
+    No. Only token search, prices, token details and agent wallet-balance lookups use data credits. Web search and page reading are paid from your credits too.
   </Accordion>
   <Accordion title="What happens when the free calls run out and I have no credits?">
     Metered calls are refused with `DATA_CREDITS_EXHAUSTED` until the free calls reset at 00:00 UTC or you add credits. Everything else keeps working, including trading.

@@ -54,7 +54,7 @@ Once the deposit wallet is funded, try prompts like these in the chat:
 - "Buy 20 dollars of Yes at no more than 42 cents on that market. Show the order first."
 - "What are my open Polymarket positions and my profit and loss?"
 - "Cancel all my open orders on this market."
-- "Redeem all my resolved positions, then tell me my balance."
+- "Redeem my winnings on that market, then tell me my balance."
 
 ## Orders you can place
 
@@ -75,13 +75,13 @@ For a market buy you say how much to spend. For a market sell you say how many s
 
 When a market you hold resolves, getting the money out takes up to three steps.
 
-1. **Redeem.** After a market resolves, ask to redeem that market, or redeem everything at once. Redeeming does not cost you gas.
+1. **Redeem.** After a market resolves, ask to redeem that market. Redeeming does not cost you gas. Redeem one market at a time for now: "redeem all" currently fails if you hold a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". A win in such a market cannot be claimed through OpenFinance until the fix is live. The money stays claimable and nothing is lost.
 2. **Convert if needed.** If the payout arrived as USDC.e, ask to convert it to pUSD.
 3. **Withdraw.** Ask to withdraw to a chain and token you name. The withdrawal goes through Polymarket's bridge to one of your own wallets.
 
 ## From your own agent
 
-From your own agent, use the `polymarket` tool and pick an `action`: `search` and `get_events` to find markets, `get_orderbooks` and `get_prices` for odds, `get_deposit_wallet` for the funding address and balance, `place_order` or `place_market_order` to trade, `redeem_all`, `wrap_collateral` and `withdraw_and_bridge` to cash out. See [Polymarket tool](/mcp/tools-polymarket).
+From your own agent, use the `polymarket` tool and pick an `action`: `search` and `get_events` to find markets, `get_orderbooks` and `get_prices` for odds, `get_deposit_wallet` for the funding address and balance, `place_order` or `place_market_order` to trade, `redeem`, `wrap_collateral` and `withdraw_and_bridge` to cash out. See [Polymarket tool](/mcp/tools-polymarket).
 
 ## FAQ
 
