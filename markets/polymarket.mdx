@@ -75,7 +75,7 @@ For a market buy you say how much to spend. For a market sell you say how many s
 
 When a market you hold resolves, getting the money out takes up to three steps.
 
-1. **Redeem.** After a market resolves, ask to redeem that market. Redeeming does not cost you gas. Redeem one market at a time for now: "redeem all" currently fails if you hold a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". A win in such a market cannot be claimed through OpenFinance until the fix is live. The money stays claimable and nothing is lost.
+1. **Redeem.** After a market resolves, ask to redeem that market. Redeeming does not cost you gas. Redeem one market at a time for now: "redeem all" currently fails if you hold a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". A win in such a market cannot be claimed through OpenFinance until this is fixed. The money stays claimable and nothing is lost.
 2. **Convert if needed.** If the payout arrived as USDC.e, ask to convert it to pUSD.
 3. **Withdraw.** Ask to withdraw to a chain and token you name. The withdrawal goes through Polymarket's bridge to one of your own wallets.
 

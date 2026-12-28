@@ -77,7 +77,7 @@ Actions marked **write** place orders or move funds. Show the user a summary and
 | `withdraw_status` | Track a withdrawal by the bridge address that `withdraw_and_bridge` returned |
 
 <Warning>
-**Redeem one market at a time for now.** `redeem_all` currently fails when the deposit wallet holds a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". `redeem` still works for newer markets and for older two-outcome markets. A win in an older multi-outcome market cannot be claimed through OpenFinance until the fix is live. The money stays claimable and nothing is lost.
+**Redeem one market at a time for now.** `redeem_all` currently fails when the deposit wallet holds a settled position in an older multi-outcome market, even a losing one. The error seen is "unknown method on neg risk adapter". `redeem` still works for newer markets and for older two-outcome markets. A win in an older multi-outcome market cannot be claimed through OpenFinance until this is fixed. The money stays claimable and nothing is lost.
 </Warning>
 
 ## Request tips
